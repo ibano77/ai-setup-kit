@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- AI Setup Kit (Claude edition) — health watcher LaunchAgent (v1b). Install for the linked user:
+     mkdir -p ~/.claude-kit ~/Library/LaunchAgents && cp health.sh ~/.claude-kit/health.sh && chmod +x ~/.claude-kit/health.sh
+     sed -e "s|__HOME__|$HOME|g" -e "s|__POSTOFFICE__|$HOME/Documents/00 - CLAUDE PROJECTS/POSTOFFICE|g" health-watcher.plist > ~/Library/LaunchAgents/com.claude-kit.health.plist
+     (/kit-setup writes a pre-filled copy to <POSTOFFICE>/_KIT/watcher/). First run: macOS may ask to allow access to Documents; Time Machine state is reported as "unknown (no FDA)" unless you choose to grant Full Disk Access to a dedicated helper; the kit does NOT recommend granting it to zsh (that would give every shell script whole-disk access) — skipping the backup check is the default.
+     launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.claude-kit.health.plist
+     Uninstall (same line as runbook step 9): launchctl bootout gui/$(id -u)/com.claude-kit.health; rm -f ~/Library/LaunchAgents/com.claude-kit.health.plist ~/.claude-kit/health.sh ~/.claude-kit/health.err; rmdir ~/.claude-kit ("Directory not empty" is harmless) -->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>com.claude-kit.health</string>
+  <key>ProgramArguments</key><array><string>/bin/zsh</string><string>__HOME__/.claude-kit/health.sh</string></array>
+  <key>EnvironmentVariables</key><dict><key>KIT_POSTOFFICE</key><string>__POSTOFFICE__</string></dict>
+  <key>StartInterval</key><integer>600</integer>
+  <key>RunAtLoad</key><true/>
+  <key>LowPriorityIO</key><true/>
+  <key>Nice</key><integer>10</integer>
+  <key>StandardErrorPath</key><string>__HOME__/.claude-kit/health.err</string>
+</dict></plist>

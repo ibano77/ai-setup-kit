@@ -1,0 +1,19 @@
+{
+  "name": "ai-setup-kit-marketplace",
+  "description": "Marketplace for AI-SETUP-KIT (draft, Claude Code only; not the documented install, see skills/README.md)",
+  "owner": {
+    "name": "ibano77"
+  },
+  "plugins": [
+    {
+      "name": "ai-setup-kit",
+      "source": "./",
+      "description": "Claude edition of AI-SETUP-KIT: rules, setup questionnaire and 8 skills (/kit-setup, /check, /sitrep, /inbox, /dis, /merge, /relink, /skills) to set up an AI desktop agent on a Mac for non-developers."
+    },
+    {
+      "name": "ai-setup-kit-safety",
+      "source": "./plugins/ai-setup-kit-safety",
+      "description": "Safety edition of AI-SETUP-KIT: the always-on core rules (paste once into your Claude instructions) and the /check health check, for people who already have their own setup and only want the guard rails. /check needs the full kit's /kit-setup to fill its setup values."
+    }
+  ]
+}

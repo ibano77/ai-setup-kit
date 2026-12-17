@@ -1,0 +1,10 @@
+{
+  "name": "ai-setup-kit",
+  "version": "2.3.0-draft.1",
+  "description": "Claude edition of AI-SETUP-KIT: rules, setup questionnaire and 8 skills (/kit-setup, /check, /sitrep, /inbox, /dis, /merge, /relink, /skills) to set up an AI desktop agent on a Mac for non-developers.",
+  "author": {
+    "name": "ibano77"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/ibano77/ai-setup-kit"
+}

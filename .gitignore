@@ -1,0 +1,15 @@
+# never commit filled skills or personal config
+_KIT/
+filled/
+kit-setup.json
+private/
+*.local.md
+.DS_Store
+# never commit secrets or local environments
+.env
+.env.*
+.venv/
+__pycache__/
+*.pyc
+health.json
+health.err

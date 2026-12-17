@@ -1,0 +1,10 @@
+{
+  "name": "ai-setup-kit-safety",
+  "version": "2.3.0-draft.1",
+  "description": "Safety edition of AI-SETUP-KIT: the always-on core rules (paste once into your Claude instructions) and the /check health check, for people who already have their own setup and only want the guard rails. /check needs the full kit's /kit-setup to fill its setup values.",
+  "author": {
+    "name": "ibano77"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/ibano77/ai-setup-kit"
+}
