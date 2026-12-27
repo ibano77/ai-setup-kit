@@ -28,7 +28,7 @@ For one Mac and one person. Each step: what you do · what you should see. If a 
 15. **Log** the date, the Mac and what was granted in `000_ACTIVITY_LOG.txt`.
 
 ## Optional: poke-only wakes
-For people who run an always-on Mac and several chats that pass work to each other. Skip it otherwise. Background and lessons: `posts/post_04_relay-doorbell_v1b.md`.
+For people who run an always-on Mac and several chats that pass work to each other. Skip it otherwise.
 The guard script and wake prompt are not part of this kit yet; without them, do not create a wake.
 1. Create the wake task from a chat running on the Mac it should run on (a task created elsewhere may come back unbound).
 2. Leave the schedule empty: the task runs only when another session rings it (observed in one setup on 26 Nov 2026; not a documented guarantee).

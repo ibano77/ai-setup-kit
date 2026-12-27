@@ -10,7 +10,7 @@ This is structural and applies to every assistant describing every product, incl
 
 ## What I'd ask of the vendor
 
-Keep a small, dated "where things are" sheet for your own apps in the model's context — the kind of thing a support team maintains anyway — and have the model cite the date when it gives a UI path. "As of November 2026, it's under Settings › Capabilities" costs nothing and converts a wrong instruction into a checkable one. Right now the cost of each stale path is paid by the user, in time and in trust, and it is paid millions of times.
+Keep a small, dated "where things are" sheet for your own apps in the model's context — the kind of thing a support team maintains anyway — and have the model cite the date when it gives a UI path. "As of November 2026, it's under Settings › Capabilities" costs nothing and converts a wrong instruction into a checkable one. Right now the cost of each stale path is paid by the user, in time and in trust, and many users pay it.
 
 ## The two-line fix you can apply today
 
@@ -22,7 +22,7 @@ Neither of these makes the model know the current UI. They make it *honest about
 ## For the record, this week's findings
 
 - The desktop app and the cloud agent each reserve different slash-command words; a custom command that works in one can be silently swallowed in the other.
-- The cloud agent cannot be driven by the assistant itself (computer use excludes the vendor's own app; the browser extension refuses the vendor's own pages) — so any "I'll click that for you" there is impossible by design, and the assistant should say so instead of giving the path.
+- The assistant should not click inside the vendor's own AI app for you: this kit's rules forbid it. So there it cannot say "I'll click that for you"; it should tell you so and give you the path, marked unverified.
 
-Next in this series: the three verbs (`sitrep`, `inbox`, `check`) and the message header that makes a folder behave like a queue.
+*Corrected 24 Dec 2026: the last finding was rewritten; the line announcing a next post is gone.*
 
