@@ -1,5 +1,8 @@
 # Changelog
 
+## 27 Dec 2026
+- Post 04 withdrawn, and its link removed from the runbook. Post 02 corrected.
+
 ## Kit v2c — 17 Dec 2026 (first public release)
 - Automated pre-launch scan (15 Dec 2026): all 4 BLOCKER and the in-scope HIGH findings fixed: relink never deletes; .gitignore covers .env, .venv and caches; "You need" box with the skills plan list, the code-execution setting and the skill upload path, as dated in that box (folder link per plan not checked); one uninstall line for the watcher; local rules file defined; aliases listed only where they work; Q14 watcher default "later"; glossary; menu paths marked unverified where not sourced.
 - Gate review by a second, different Claude model (16 Dec 2026): GO WITH FIXES; HIGH fixes and LOW text fixes applied, EN and IT in step; repository link checked at launch.

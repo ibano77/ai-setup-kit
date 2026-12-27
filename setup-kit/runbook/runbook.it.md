@@ -30,7 +30,7 @@ Per un Mac e una persona. Per ogni passo: cosa fai · cosa dovresti vedere. Se u
 15. **Registra** la data, il Mac e cosa hai concesso in `000_ACTIVITY_LOG.txt`.
 
 ## Facoltativo: risvegli a chiamata
-Per chi tiene un Mac sempre acceso e più chat che si passano lavoro. Altrimenti saltalo. Contesto e lezioni: `posts/post_04_relay-doorbell_v1b.md`.
+Per chi tiene un Mac sempre acceso e più chat che si passano lavoro. Altrimenti saltalo.
 Lo script di guardia e il prompt non fanno ancora parte del kit; senza, non creare risvegli.
 1. Crea l'attività di risveglio da una chat che gira sul Mac dove deve girare (un'attività creata altrove può risultare non collegata).
 2. Lascia vuoto l'orario: l'attività parte solo quando un'altra sessione la chiama (osservato in una configurazione il 26 nov 2026; non è una garanzia documentata).
