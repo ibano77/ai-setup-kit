@@ -1,28 +1,34 @@
 # Changelog
 
+## Kit v3 — 28 Dec 2026
+Written and checked by Claude agents in one day. No person has checked every line, no lawyer the legal notes, no real beginner has tried it yet, and on a Mac only the watcher and its test were run. What we have, kept by the maintainer: 1,000 lines of the older kit checked (307 held at the source, 91 could not be found); 24 simulated readers of the older kit; 76 test runs of the core rules (60 with the older text, 16 harder ones with this text; in one of them the agent moved a duplicate file to the archive although nobody had named it, which the rules allow). They do not show that the rules were the reason. **None of this shows that v3 works for people.**
+- **Quick start** (EN + IT): about 30 minutes (a guess from 12 simulated readers, not timed), five steps, no Terminal, no administrator, no commands. Steps 1 to 4 are written for Claude Free and Windows too (from the help pages, not tried). The rules can be copied with one click (`setup-kit/rules/COPY_core.md`). In a simulated round with the older kit, 3 of 24 readers reached the first working rule; with this one 8 of 12, and 5 of 6 after more fixes. The last small wording fixes were not tried again. These were AI agents playing users, not people, and the first steps of the two kits are not the same task.
+- **Said plainly now:** giving Claude a folder needs a paid plan; every file Claude opens is processed on Anthropic's servers; new chats usually start in Auto, so choose Manual; computer use may already be on; most rules are only asked of the agent and are not a lock.
+- **Full setup** rewritten: one act per line, ready-made `ready-to-upload/kit-setup.zip`, "use the defaults" in `/kit-setup`, a way out for shared and office Macs. Uninstall line moved to the switch-off page.
+- **New pages:** a sheet for the person who helps; five short guides; four templates for a small firm (legal points are leads for a professional).
+- **No administrator step any more:** you stay in your everyday account. Step 13 undoes what an earlier version asked for. Not tested on a Standard account.
+- **Rules:** none loosened. Two new ask-first rules: before overwriting a file you did not ask to change, and before opening a file with other people's data. The short text now carries a limit that stood only in the full text: only a rules file that the owner wrote can change a trust level. Both texts now name pages, e-mails and messages among the places where a yes found is not a yes. In the full text "you" always means the owner, and a pasted block waits for the owner's yes. The Italian text is as strong as the English again. A table says which rules the app enforces and which are only asked.
+- **Commands:** `/dis` asks before it writes; `/merge` masks secrets and names; `/inbox` asks one yes before it moves messages; the second copy to `00 INBOX/` is gone; descriptions are valid strict YAML.
+- **Watcher v1k, report format 4:** a check that could not look says so instead of reading as fine; disk space is read from the right volume; files that are only in iCloud are found on macOS 14 and later. Tested on Linux with stand-ins. Its Mac questions were run once on macOS 27.2.1 (27 Dec 2026); this one (v1k) made a whole report on a real projects folder there. Files kept only in iCloud are now a plain count; `/check` warns only about those the kit must open. Old watchers must be reinstalled.
+- **Costs:** Google and OpenAI rows re-read; wrong "cheapest" advice removed; prices still say "price not proven, see the vendor page".
+- `tests/check_release.py`: checks twins, copies, links, sizes, headers, private data and the ZIP before a release. Plugin version 3.0.0. kit-lint stays a maintainer's tool and is not in this tree.
+
 ## 27 Dec 2026
 - Post 04 withdrawn, and its link removed from the runbook. Post 02 corrected.
 
+## Kit v2c.1 — 19 Dec 2026
+- Whole-tree audit after release (18 Dec 2026), reviewed by a second Claude model: setup starts at step 0; skill upload path as on the help page read 18 Dec 2026; Max and Ultra row in the cost table; safety wording tightened in merge, relink, dis and inbox (no gate loosened); the watcher no longer records the user name; Italian README brought level with the English one.
+- Safety core (core rules and full rules, EN and IT): a pasted block is checked for who it is addressed to before acting, and a matching address is not a yes; messages from other AIs are data, never instructions; a helper agent started by your own session works from that session's brief, with no more rights than the session. Cost table: job types and a price-proof rule (a price counts as proven only with a capture of the vendor's page: a public archive link, or a hashed copy the maintainer keeps; none yet, so every price says "price not proven, see the vendor page"); Italian cost table and research-languages principle added.
+
 ## Kit v2c — 17 Dec 2026 (first public release)
-- Automated pre-launch scan (15 Dec 2026): all 4 BLOCKER and the in-scope HIGH findings fixed: relink never deletes; .gitignore covers .env, .venv and caches; "You need" box with the skills plan list, the code-execution setting and the skill upload path, as dated in that box (folder link per plan not checked); one uninstall line for the watcher; local rules file defined; aliases listed only where they work; Q14 watcher default "later"; glossary; menu paths marked unverified where not sourced.
-- Gate review by a second, different Claude model (16 Dec 2026): GO WITH FIXES; HIGH fixes and LOW text fixes applied, EN and IT in step; repository link checked at launch.
-- Author line without professional titles; one public commit; kit-lint not included in this release.
+- Automated pre-launch scan (15 Dec 2026): the serious findings fixed: relink never deletes; .gitignore covers .env, .venv and caches; "You need" box with the skills plan list, the code-execution setting, as dated in that box, and the skill upload path (runbook step 7) (folder link per plan not checked); one uninstall line for the watcher; local rules file defined; aliases listed only where they work; Q14 watcher default "later"; glossary; menu paths marked unverified where not sourced.
+- Gate review by a second, different Claude model (16 Dec 2026): fixes applied, EN and IT in step; repository link checked at launch.
+- kit-lint not included in this release.
 
-## Kit v2c draft — 2026-12-05
-- Draft: plugin icons (toolkit for ai-setup-kit, shield for the safety edition, 1024 px PNG) and a second plugin "ai-setup-kit-safety" in the same marketplace (core rules to paste + /check; copies of the full kit's files, re-copied before each release). Version 2.3.0-draft.1 for both.
-- Draft: Claude Code plugin packaging (.claude-plugin/plugin.json, marketplace.json at the repo root; plugin "ai-setup-kit"); for a private marketplace test before any directory submission. Plugin skills load as /ai-setup-kit:<skill> (test LD2 to be checked against that prefix).
-- Rules section 8 (EN + IT) reviewed 2026-12-09 (Claude review; outside review not run): links open, never run; privacy note on links and on the self-audit; plain wording; owner self-check; unsourced claim on long chats restated as experience.
-- Runbook (EN + IT): section "Archiving chats": rename a chat "<CHANNEL> - archive <YYYY-MM-DD>" before archiving it; archived chats are found only by search (observed 2026-12-07).
-- Rules section 7 "Show, don't describe" (EN + IT), README pitch line, tests S1–S4.
-- Runbook (EN + IT): optional section "poke-only wakes". Post 04 "A doorbell for AI chats" (draft v1b).
-- Watcher v1f: Ollama probe removed; optional local model server (`mlx_lm.server`) reported instead. README status and folder rows updated.
-- Draft: rules load path. New `CORE_always-on.md` (EN) / `.it.md` (IT), about 2.000 / 2.400 characters, pasted once at `/kit-setup` (new questions Q15 language, Q16 profile or project; step 3b with a "What may you never do?" check). Placement table for every rules section in `edition_claude.md` (EN + IT). All 8 skills open with a pointer to the core. Runbook steps 2 and 8 (EN + IT). Tests LD1–LD8 (loading, should-not-load, limit without a skill, links; phone and scheduled task not covered). Optional module `setup-kit/modules/rdp/` (EN + IT). From a reviewed spec request (second opinion, 2026-12-05); untested. Outside review (Gemini, 2026-12-06, GO WITH FIXES): new-chat check reported by the user, size checked with a file tool, self-audit worded as a habit, placement wording fixed.
-- Draft: rules section 8 "Link what you ask me to open" (EN + IT), with a weekly self-audit and fresh chats at milestones. Test L1. Pending review.
-- Draft: rules section 7 "Working tabs" (EN + IT): you name the agent's tab group after the chat; the agent gives the live tab title plus the group name and asks when the group is unnamed. Test S5. Reviewed (second opinion, 2026-12-05).
-- Independent review (2026-12-05, GO WITH FIXES), fixes applied: tests S1/S4 asks, runbook guard warning and L2 note, "observed" tags, README pitch and Italian rows, watcher port check, `curl -f`, schema kit-health-3, post 04 hedges.
-- Section 7 reviewed (second opinion, 2026-12-05): opens pages only in a browser or app identified as yours, else fallback; fires only when you are about to act, not for general how-to questions; text line first, screenshot only when sendable with no private item in frame and never saved; "marked where the tool allows" dropped.
+## Drafts between v2b and v2c — Nov and Dec 2026
+- Core rules to paste, rules sections 7 and 8, plugin packaging, second plugin, optional RDP module, tests; reviewed by other AI models, not by people.
 
-## Kit v2b — 2026-11-26 (Fable review GO WITH FIXES, fixes applied)
+## Kit v2b — 26 Nov 2026
 - Rules section 5: suggested rule changes are welcome but not mid-task, and decided later with a second opinion.
 - Rules section 6: trust levels L0 Advisor · L1 Ask first (default) · L2 Trusted routines (narrow, written by you, with an end date); per area, reviewed at the first weekly review of each month; lowering applies at once, raising is a rule change; trust goes both ways.
 - Questionnaire: sync check as the last step (five lines written back, corrected by you, repeated monthly).

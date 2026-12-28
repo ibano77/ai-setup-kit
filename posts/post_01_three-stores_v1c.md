@@ -1,6 +1,6 @@
 # Memory, skills, files: what I learned moving Claude between two Macs, with a cloud agent and twenty scheduled tasks
 
-I spent a week moving a working Claude setup from a laptop to an always-on Mac mini. Not a demo: real projects, two people's accounts, a cloud agent that runs weekly routines, and about twenty scheduled tasks that had grown one at a time. Most of what I thought I knew about where things "live" in Claude turned out to be slightly wrong, and the fixes are small enough to share. This is post #1 of a short series; the kit (skills, checklists, a cost estimator) follows once it has run clean for a week.
+I spent a week moving a working Claude setup from a laptop to an always-on Mac mini. Not a demo: real projects, a cloud agent that runs weekly routines, and about twenty scheduled tasks that had grown one at a time. Most of what I thought I knew about where things "live" in Claude turned out to be slightly wrong, and the fixes are small enough to share. This is post #1 of a short series; the kit (skills, checklists, a cost table) is in this repository.
 
 ## 1. There are three stores, and each one is bad at the other two's job
 
@@ -8,7 +8,7 @@ Claude gives you three places to put things, and the setup gets quiet the moment
 
 | Store | What belongs there | Who can read it |
 |---|---|---|
-| **Memory** (account + per-project files) | standing facts and preferences: who people are (by role code), house rules, decisions already taken | every chat and scheduled task on your account — nothing outside it |
+| **Memory** (account + per-project files) | standing facts and preferences: who people are (by role code), house rules, decisions already taken | your chats and cloud tasks on the same account, not sessions that run only on your computer; nothing outside the account |
 | **Skills** (`SKILL.md`) | procedures: ordered steps, rules, routing tables, what needs an explicit GO | every chat that invokes them |
 | **Files** (a local mail folder + a cloud "bridge" folder) | work items with state — `NEW → READ → DONE` — plus transcripts, reports, logs | everything: every chat, every task, the cloud agent, a partner's Claude |
 
@@ -16,9 +16,9 @@ The rule I ended up with: **preferences → memory, procedures → skills, work 
 
 ## 2. "Any chat can read memory now" does not retire your skills
 
-When Claude made memory readable from every chat, my first thought was that half my hand-off skills were obsolete. They weren't, for five reasons that only became obvious in use:
+When Claude's memory reached most of my chats, my first thought was that half my hand-off skills were obsolete. They weren't, for five reasons that only became obvious in use:
 
-- Memory is filed *after* the turn and compressed (in my setup, as of November 2026). A hand-off packet is verbatim, carries file paths and the open decision menu, and lands in seconds.
+- Memory keeps short topics, not the full text. A hand-off packet is verbatim, carries file paths and the open decision menu, and lands in seconds.
 - Memory has no queue. Nothing in it is NEW or DONE. Work needs state, order and an audit trail — that is a folder, not a fact.
 - Other people's Claude cannot read your memory, and in my tests the cloud agent's routines did not either. A shared drive is the only surface they all see.
 - Inside a project, memory writes are scoped to that project. Moving something from one project to another still needs a file.
@@ -34,7 +34,7 @@ Every channel — a chat, a project, a scheduled task — now answers the same t
 |---|---|---|
 | `inbox` | what has arrived for me here? | yes: act on routine items, move them to DONE, log |
 | `sitrep` | where do things stand? | none |
-| `check` | is everything working? | none |
+| `check` | is everything working? | none on your work (the full form writes a log line and sometimes a report file) |
 
 `inbox` is the only one that changes anything, and it never executes a decision on its own: anything that deletes, sends, publishes, pays or widens access is collected into one clickable menu for the human. `sitrep` is about *work* (open decisions, things waiting more than a day, last runs). `check` is about *plumbing* (is the Mac reachable, are the folders mounted, is the disk fine, did last night's task fail).
 
@@ -60,25 +60,25 @@ Keep the old tasks until the first run proves the routine can read its source. T
 This cost me the most time, so here it is plainly:
 
 - A chat stays linked to the first computer it was linked from. Moving it is one click inside that chat. There is no bulk action.
-- A chat with reminders bound to the old machine **cannot move**. Disabling them was not enough in my case; they had to be deleted (this is tracked as a GitHub issue on the Claude Code repo as of November 2026). Save the prompt and date of each one to a doc first, then re-create them from the relinked chat so the new ones bind to the new Mac.
-- Tasks created from a cloud chat are cloud-only. Claude cannot switch "require this computer" on after creation; you can, in the task's settings in the desktop app.
+- A chat with reminders bound to the old machine **cannot move**. Disabling them was not enough in my case; they had to be deleted (tracked as GitHub issue #108881 on the Claude Code repo, open on 10 Nov 2026; the cause is not confirmed there). Save the prompt and date of each one to a doc first, then re-create them from the relinked chat so the new ones bind to the new Mac.
+- Tasks created from a cloud chat may be cloud-only. If "Require this computer" is greyed out, create the task again by hand in the desktop app.
 - "Full control granted" does not mean a task can use the Mac. Binding does.
 
 A migration therefore starts with an inventory of tasks, not with the chats.
 
-## 6. One account for setup, a different one for operations
+## 6. Set it up in the account you use every day
 
-Running Claude in a Standard macOS user with a separate admin account is right for day-to-day safety and wrong for setup week: Files-and-Folders consent and Claude's folder grants are per account, so everything you do from `admin` lands in `admin`'s home. The fix is boring: temporarily promote the main Standard user, do the whole setup signed in as that user, demote when done, and revoke any grants that were made from the admin account in the same step. Promotion needs a logout or restart to take effect. Never link Claude from the admin account.
+Folder permissions and Claude's own folder grants belong to one macOS account. Whatever you set up from another account lands there, not where you work. So set Claude up in your everyday account, and leave that account Standard. If the Mac asks for an administrator's name and password, the administrator types it once, after reading what it is for. Never link Claude from the administrator account. Did you do that already? Remove those folder grants.
 
 ## 7. The always-on Mac does not cut your usage
 
-I assumed a machine that could work overnight would spread the load. It invites more work instead. The levers that did help: local models for read-and-summarise jobs (roughly a third to a half of my tokens went there), consolidating overlapping scheduled tasks, stopping duplicate runs during the transition, and fresh chats per topic — long channels are expensive per turn. Decide any plan change on two weeks of post-migration logs, not on setup week.
+I assumed a machine that could work overnight would spread the load. It invites more work instead. The levers that did help: local models for read-and-summarise jobs (I did not measure how much), consolidating overlapping scheduled tasks, stopping duplicate runs during the transition, and fresh chats per topic — long channels are expensive per turn. Decide any plan change on two weeks of post-migration logs, not on setup week.
 
-## What the kit will contain
+## What the kit contains
 
-A questionnaire that turns your answers into a cost estimate and a folder layout; a setup runbook with the promote-setup-demote step in the right order; a rules file for what Claude may do without asking; and a skill pack — `sitrep`, `inbox`, `check`, an index, and three hand-off verbs — that starts clean and is filled by one `/kit-setup` conversation. Nothing in it needs an API key, and nothing private of yours goes into it.
-
-Next post: the three verbs in detail, with the message header that makes a folder behave like a queue.
+A questionnaire that turns your answers into a folder layout and a starting row in the cost table; a setup runbook; a rules file for what Claude may do without asking; and a skill pack — `sitrep`, `inbox`, `check`, an index, and three hand-off verbs — that starts clean and is filled by one `/kit-setup` conversation. Nothing in it needs an API key, and nothing private of yours belongs in a public copy of it.
 
 ---
 *Written with Claude; the architecture is mine, the mistakes were ours.*
+
+*Corrected 24 Dec 2026: who can read memory and how it is stored; "Require this computer" may be impossible to switch on later (a user's report, GitHub issue #92268); `check` can write a log; the kit has a cost table, not an estimator; the line announcing a next post is gone. Section 6 used to tell you to become administrator for the setup: the kit no longer asks for that (not tested on a Standard account). In the kit, `/inbox` now asks for one yes before it moves messages. Not confirmed on a vendor page: that other people's Claude cannot read your memory, and that a chat stays with its first computer.*

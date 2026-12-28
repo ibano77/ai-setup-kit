@@ -1,0 +1,95 @@
+health.sh tests · shell: /bin/bash · 2026-12-27
+
+== Broken: the check must show it
+PASS  main folder missing: report = UNKNOWN · exit 1
+PASS  activity log missing: activity_log = WARN
+PASS  activity log empty: activity_log = WARN
+PASS  activity log: last line from 2025: activity_log = WARN
+PASS  activity log: only a date in the future: activity_log = UNKNOWN · no line starts with a date
+PASS  activity log: no date: activity_log = UNKNOWN · no line starts with a date
+PASS  activity log not readable: activity_log = UNKNOWN · the log could not be read
+PASS  activity log cannot be read, awk hides it: activity_log = UNKNOWN · the log could not be read
+PASS  vm_stat missing: memory = UNKNOWN · vm_stat or sysctl gave no usable page counts
+PASS  sysctl missing: memory = UNKNOWN · sysctl gave no usable boot time; vm_stat or sysctl gave no usable page counts; sysctl gave no usable swap figure · also uptime=UNKNOWN swap=UNKNOWN
+PASS  df missing: disk = UNKNOWN · df gave no usable size and free space
+PASS  disk 96 % full, small system volume shows 5 %: disk = FAIL
+PASS  projects disk full, main disk fine: disk = FAIL
+PASS  main disk full, projects disk gives no answer: disk = FAIL · only one of the two disks answered
+PASS  main disk fine, projects disk gives no answer: disk = UNKNOWN · only one of the two disks answered
+PASS  tmutil missing: time_machine = UNKNOWN · tmutil not found
+PASS  tmutil fails: time_machine = UNKNOWN · tmutil failed: no backup set up, or no access
+PASS  last backup 30 days old: time_machine = WARN
+PASS  backup disk not connected: macOS is not asked to connect it: time_machine = UNKNOWN · no backup disk is connected, or none is set up
+PASS  no backup disk set up: time_machine = UNKNOWN · no backup disk is connected, or none is set up
+PASS  tmutil cannot list the backup disks: time_machine = UNKNOWN · tmutil gave no list of backup disks
+PASS  tmutil says it failed but ends with 0 (seen on macOS 27.2.1): time_machine = UNKNOWN · tmutil answer holds no usable date
+PASS  pgrep missing: claude_desktop = UNKNOWN · pgrep could not run; pgrep could not run · also local_llm=UNKNOWN
+PASS  Claude runs only for another user: claude_desktop = WARN
+PASS  pmset missing: power = UNKNOWN · pmset did not name a power source; pmset gave no answer · also battery=UNKNOWN
+PASS  UPS listed before a 5 % battery: battery = WARN
+PASS  disk full while writing: report = WARN · exit 1
+PASS  job never runs: report = WARN
+PASS  cannot write the report: report = WARN · exit 1
+PASS  health.json is a folder: report = UNKNOWN · exit 1
+PASS  report from another Mac, two Macs in use: report = UNKNOWN
+PASS  report in the old format: report = UNKNOWN
+PASS  placeholder file (macOS 13 and older): icloud = WARN
+PASS  placeholder in a deep folder: icloud = WARN
+PASS  file only in iCloud (macOS 14 and later): icloud = WARN
+PASS  activity log only in iCloud: icloud = WARN
+PASS  activity log of a channel only in iCloud: icloud = WARN
+PASS  folder that cannot be read: icloud = UNKNOWN · part of the projects folder could not be read; a count shown here is a minimum
+PASS  stat missing: icloud = UNKNOWN · part of the projects folder could not be read; a count shown here is a minimum
+PASS  stat answers in words: icloud = UNKNOWN · the messages and logs could not be looked at
+PASS  linked folder outside the projects folder: icloud = UNKNOWN · a linked folder outside the projects folder was not searched; a count shown here is a minimum
+PASS  linked folder outside, locked: icloud = UNKNOWN · a linked folder outside the projects folder was not searched; a count shown here is a minimum
+PASS  POSTOFFICE itself is a link: icloud = WARN · a linked folder outside the projects folder was not searched; a count shown here is a minimum
+PASS  VPN tool broken: vpn = WARN · tailscale is installed but gave no state
+PASS  VPN tool broken, not on the job's PATH: vpn = WARN · tailscale is installed but gave no state
+PASS  VPN up, this Mac offline: vpn = WARN
+PASS  VPN up, says nothing on this Mac: vpn = UNKNOWN · tailscale runs, but did not say whether this Mac is online
+PASS  VPN stopped: vpn = WARN
+PASS  model server not answering: local_llm = WARN
+PASS  same, port in quotes: local_llm = WARN
+PASS  curl missing, server set up: local_llm = UNKNOWN · curl could not ask the server
+PASS  another program answers on the port: local_llm = WARN
+PASS  server answers, but mlx is not running: local_llm = WARN
+PASS  settings file without a port: local_llm = UNKNOWN · set up, but no usable port in the settings
+PASS  settings folder locked: local_llm = UNKNOWN · the settings folder could not be opened
+PASS  tmutil hangs: time_machine = UNKNOWN · tmutil gave no list of backup disks · 1 s with limits cut to 1 s
+PASS  df hangs: disk = UNKNOWN · df gave no usable size and free space · 2 s with limits cut to 1 s
+PASS  tailscale hangs: vpn = WARN · tailscale is installed but gave no state · 1 s with limits cut to 1 s
+PASS  pmset hangs: power = UNKNOWN · pmset did not name a power source; pmset gave no answer · also battery=UNKNOWN · 1 s with limits cut to 1 s
+PASS  stat hangs (search takes too long): icloud = UNKNOWN · part of the projects folder could not be read; a count shown here is a minimum · 4 s with limits cut to 1 s
+
+== Healthy: no false alarm
+PASS  laptop on charger: no alarm
+PASS  desktop without a battery: no alarm
+PASS  laptop on battery, 60 %: no alarm
+PASS  VPN running, a peer offline: no alarm
+PASS  model server up, port in quotes: no alarm
+PASS  port written 08080: no alarm
+PASS  model server busy for more than 2 s: local_llm=UNKNOWN
+PASS  backups not readable (usual): time_machine=UNKNOWN
+PASS  backup dated tomorrow (flew west): no alarm
+PASS  nothing logged for 10 days: no alarm
+PASS  log newest first, notes, accents, no final newline: no alarm
+PASS  400 files, odd names, deep folders: no alarm
+PASS  a file vanishes during the search: no alarm
+PASS  link to a folder inside the projects folder: no alarm
+PASS  other files only in iCloud: counted, no alarm: no alarm
+PASS  just started: no alarm
+PASS  second run over an earlier report: no alarm
+PASS  one Mac, name in the app differs: no alarm
+PASS  Mac with 8 GB, normal use (known: always warns): memory=WARN
+
+== What it writes
+PASS  --print shows a valid report and writes nothing
+PASS  a normal run adds one file: _HEALTH/health.json
+PASS  no user name, computer name or path in the report
+PASS  the Mac number matches the name shown by the app (straight or curly apostrophe)
+PASS  a planted link (the temporary file): exit 1, the file outside is untouched
+PASS  a planted link (the _HEALTH folder): exit 1, the file outside is untouched
+PASS  no helper process is left running after a normal run
+
+86 of 86 passed

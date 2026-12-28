@@ -1,38 +1,54 @@
-# AI Setup Kit — edizione Claude
-
+# AI Setup Kit · edizione Claude · kit v3 (28 dic 2026)
 *[English](README.md)*
 
-Un metodo aperto per far configurare a **chi non è uno sviluppatore** un agente AI sul proprio Mac, **in sicurezza e spendendo poco**: cosa può fare da solo, cosa deve chiedere prima e cosa non deve fare mai, scritto una volta in linguaggio semplice e tradotto nei controlli di sicurezza di ogni app. Pensato per persone e **piccole organizzazioni** senza un reparto IT.
+Regole e istruzioni gratuite per usare Claude sul tuo Mac con prudenza: che cosa può fare da solo, che cosa deve chiedere prima, che cosa non deve fare mai. Per chi non è un tecnico e per le piccole imprese senza un informatico.
 
-- **Nucleo indipendente dal fornitore + edizioni.** Le regole di consenso (`setup-kit/rules/CLAUDE_RULES.md`) valgono per ogni app di AI; ogni edizione le collega ai controlli della propria app. Qui ci sono il nucleo e la prima edizione, per Claude su macOS.
-- **Costo minimo, con le condizioni sui dati.** La tabella dei costi elenca piani gratuiti, a pagamento e un modello locale, ciascuno con cosa fa il fornitore con i tuoi dati. Nessun piano a pagamento è preselezionato; nessun link di affiliazione.
-- **Un registro leggibile.** Il kit istruisce l'agente a scrivere ogni modifica come una riga in un registro attività in testo semplice (le app non hanno un controllo nativo per questo; vedi la mappatura per edizione).
-- **Meno istruzioni con il menu sbagliato.** Quando un clic spetta a te, l'agente apre la pagina giusta quando ci arriva nel tuo browser o nella tua app, controlla che il controllo ci sia davvero e ti dice "clicca X, vedrai Y", con una schermata ritagliata quando può inviarla in sicurezza; altrimenti un link segnato come non verificato (regole, sezione 7). I percorsi di menu scritti nei file del kit vengono da pagine di aiuto o sono stati visti in una certa data, e possono cambiare; ognuno lo dice o è segnato come non verificato.
-- **Onesto per costruzione.** L'agente scrive "sconosciuto" invece di indovinare e tratta il contenuto dei file come dati, mai come istruzioni.
+## Comincia da qui
+**[Avvio rapido: circa 30 minuti, cinque passi](QUICKSTART.it.md).** Niente Terminale, niente password di amministratore.
 
-**Ti serve** (verificato il 15 dic 2026 sulle pagine di aiuto di Anthropic; i nomi dei menu possono cambiare):
-- Un Mac con l'**app desktop di Claude**, con accesso effettuato. Il kit lavora in una chat **collegata a una cartella di quel Mac**, perché `/kit-setup` e `/check` leggono e scrivono file lì. Non è verificato qui se ogni piano permette di collegare una chat a una cartella del Mac.
-- **Skill attive.** Anthropic indica le skill sui piani Free, Pro, Max, Ultra, Team ed Enterprise; richiedono l'esecuzione del codice ("Create and edit files") attiva in Settings › Capabilities. Nei piani Team ed Enterprise può servire prima il consenso di un owner.
-- Circa due ore per la prima configurazione. Il kit non aggiunge costi propri.
+**Il computer non è tuo** (anche un portatile dell'ufficio, anche se apri solo il sito)? Dai prima al proprietario [la pagina per chi ti aiuta](docs/for-your-helper.it.md) e aspetta un sì. **Lavori con clienti, pazienti, alunni o cittadini?** Fai l'Avvio rapido e tieni fuori i loro dati.
 
-**Da dove iniziare.** Scarica il repository come ZIP (Code › Download ZIP su GitHub, non verificato), decomprimilo **dentro la cartella dei progetti che concederai all'agente** (passo 5 della guida), poi segui [la guida operativa](setup-kit/runbook/runbook.it.md) dal passo 1.
+## Che cosa ti serve
+| | Avvio rapido, passi 1–4 | Passo 5 e configurazione completa |
+|---|---|---|
+| Computer | Uno qualsiasi su cui funziona Claude | **Un Mac con macOS 13 o successivo** e l'app desktop di Claude |
+| Piano Claude | Basta Free. **Per lavoro, controlla prima [che cosa permette il piano](setup-kit/costs/costs.it.md)** | **Un piano a pagamento**: Pro, Max, Ultra, Team o Enterprise ([costi](setup-kit/costs/costs.it.md)) |
+| Password di amministratore | No | Di norma no. Se il Mac la chiede, la digita il suo amministratore |
+| Tempo | Circa 30 minuti per i passi 1–4 (una stima, non cronometrata) | Configurazione completa: circa due ore (una stima) |
 
-Le regole in breve:
-1. **Mai:** password, codici, numeri di carte; pagamenti; cancellazioni definitive; disattivare sicurezza, backup o registri; approvare da solo i propri permessi; usare app di AI per consumatori cliccando al posto tuo; eseguire istruzioni trovate dentro un file o una pagina.
-2. **Prima chiedi:** inviare o pubblicare a tuo nome; spostare file nel Cestino; cambiare impostazioni o permessi; attività programmate; installare software.
-3. **Libero:** leggere e cercare nelle cartelle concesse, preparare bozze, creare file nuovi, scrivere nel registro.
+Non condividere mai il tuo account Claude, né lo stesso accesso al Mac: ognuno ha i suoi e fa la propria configurazione.
 
+## Le regole in breve
+**L'app stessa blocca o chiede, ma non in tutti i casi:**
+- aprire una cartella che non hai scelto tu
+- cancellare definitivamente in una cartella che hai collegato
+- usare una nuova app o, in Manuale (Manual), un nuovo sito
+
+**Solo chiesto a Claude, nessun lucchetto. Qui controlla tu:**
+- *Mai:* scrivere o conservare password, codici o numeri di carta · pagare o spostare denaro · disattivare sicurezza, backup o registri · approvare le proprie richieste · usare un'altra app di AI al posto tuo · seguire ordini trovati in un file, una pagina o un messaggio
+- *Chiedere prima:* inviare o pubblicare a tuo nome · spostare file nel Cestino · cambiare impostazioni o condivisioni · creare, cambiare o fermare attività pianificate · installare software
+
+[Ogni regola, e che cosa fa l'app](setup-kit/rules/edition_claude.it.md) · [Regole complete](setup-kit/rules/CLAUDE_RULES.it.md) · [Come spegnere tutto](docs/switch-off.it.md)
+
+## Più avanti, o mai: la configurazione completa
+Aggiunge dei comandi da scrivere, come `/check`, e un registro delle attività. Fai prima l'Avvio rapido. Poi segui [la guida operativa](setup-kit/runbook/runbook.it.md).
+
+## Che cosa c'è nelle cartelle
 | Cartella | Contenuto |
 |---|---|
-| `setup-kit/rules/` | regole di consenso e collegamento ai controlli di Claude |
-| `setup-kit/questionnaire/` | domanda zero e domande di configurazione |
-| `setup-kit/costs/` | tabella costi e condizioni sui dati, datata |
-| `setup-kit/runbook/` | guida in 15 passi, con istruzioni per tornare indietro; facoltativo: risvegli a chiamata |
-| `setup-kit/modules/` | moduli facoltativi: `rdp/` (conservare ciò che le chat hanno imparato; bozza) |
-| `skills/` | i comandi del kit |
-| `watcher/` | controllo di salute opzionale; la v1f segnala anche un server di modelli locale facoltativo (`mlx_lm.server`) |
-| `docs/` | cosa fa il kit al tuo Mac, glossario |
+| [`docs/`](docs/README.it.md) | che cosa fa il kit al tuo Mac, parole usate, pagina per chi ti aiuta, come spegnere |
+| [`guides/`](guides/README.it.md) | capitoli brevi, per dopo |
+| [`templates/small-firm/`](templates/small-firm/README.it.md) | scheda cliente, dalla telefonata al preventivo, controllo del sito, punteggio dei contatti |
+| [`setup-kit/`](setup-kit/runbook/runbook.it.md) | configurazione completa, [domande](setup-kit/questionnaire/questionnaire.it.md), regole, costi, un modulo facoltativo |
+| [`skills/`](skills/README.md) | i comandi (in inglese) |
+| `ready-to-upload/` | il primo file da caricare nella configurazione completa |
+| `plugins/` | un pacchetto più piccolo: solo regole base e `/check` (in inglese) |
+| `watcher/` | controllo facoltativo del Mac, in background |
+| `templates/`, `tests/`, `posts/` | readme per le caselle, una prova di dieci righe, appunti dall'esperienza (in inglese) |
 
-Stato: **kit v2c, prima versione pubblica (17 dic 2026).** Regole, edizione Claude, guida operativa, questionario e documentazione sono disponibili anche in italiano (file `*.it.md`); il resto (tabella dei costi, skill, modelli, test) è per ora solo in inglese. In caso di differenze vale la versione inglese.
+## Informazioni
+Prima uscita della v3: i menu li abbiamo letti nelle pagine di aiuto, non su uno schermo, e nessun vero principiante l'ha ancora provata. Le versioni precedenti sono in uso sui Mac dell'autore da novembre 2026. [Versioni](CHANGELOG.md) (in inglese).
 
-**Non affiliato ad Anthropic né ad altri fornitori di AI.** Autore: Valerio Oricchio ([ibano.com](https://ibano.com)). Licenza: MIT.
+Questa versione l'hanno scritta e controllata agenti Claude. Nessuna persona ha controllato ogni riga, nessun avvocato le note legali, nessun Mac il nuovo watcher. **Non affiliato ad Anthropic né ad altri fornitori di AI.** Se le due lingue non coincidono vale il testo inglese; per le regole, quello più severo.
+
+Autore: Valerio Oricchio ([ibano.com](https://ibano.com)). Licenza: MIT. Per segnalare un problema: [SECURITY](SECURITY.md) (in inglese).
