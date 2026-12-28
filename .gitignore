@@ -1,15 +1,25 @@
-# never commit filled skills or personal config
+# This file covers only the kit's own folder. Your answers are in POSTOFFICE/_KIT/, usually BESIDE this folder:
+# if you put your projects folder under git, copy these lines into that folder's own .gitignore first.
+
+# your answers, filled skills, mailboxes
 _KIT/
+_HEALTH/
+/POSTOFFICE/
+/BRIDGE/
+/RDP/
 filled/
 kit-setup.json
+local-rules.md
 private/
 *.local.md
-.DS_Store
-# never commit secrets or local environments
+health.json
+health.err
+
+# secrets and local environments
 .env
 .env.*
+*.pem
 .venv/
 __pycache__/
 *.pyc
-health.json
-health.err
+.DS_Store

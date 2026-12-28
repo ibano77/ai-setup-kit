@@ -1,10 +1,14 @@
-# AI Setup Kit — safety edition (draft)
+# AI Setup Kit, safety edition · kit v3 (28 Dec 2026)
 
-The guard rails of AI-SETUP-KIT without the full setup. It is not self-contained: the core points to `CLAUDE_RULES.md`, `/kit-setup` and `/dis`, and `/check` has an unfilled `## Setup values` block; all of these come with the full kit (below).
+Two files from AI-SETUP-KIT, for people who already have their own setup: the core rules and the `/check` health check. The core rules are text the agent reads. They lower the risk; they are not a lock.
 
-1. Paste `CORE_always-on.md` once into your Claude instructions (Settings; path unverified). The rules work only while they are there: a plugin cannot load them for you on every message.
-2. Use `/ai-setup-kit-safety:check` for a read-only health check of your Mac and the agent's setup. Until the full kit's `/kit-setup` fills its values (`{{…}}`), or you fill the block by hand, its folder and channel checks cannot run.
+1. **Paste all of `CORE_always-on.md` once** into Settings › Your Claude › Instructions (older layout: Settings › Account › Instructions for Claude). The rules work only while they are there: this plugin does not load them for you.
+2. Type `/ai-setup-kit-safety:check` for a health check of your Mac and the agent's setup. It repairs nothing. **Its folder and mailbox checks do not run** until the `## Setup values` block in the skill is filled in, by the full kit's `/kit-setup` or by you.
 
-The full kit, with the setup questionnaire, runbook and all skills, is the plugin `ai-setup-kit` in the same marketplace (draft; the documented install is the manual upload in skills/README.md).
+Menu path: vendor help page read 24 Dec 2026, not seen on a screen. If your screen differs, send the agent a picture of that menu only, with no names or messages in it.
 
-Maintenance: `skills/check/` and `CORE_always-on.md` are copies of the full kit's `skills/check/` and `setup-kit/rules/CORE_always-on.md`. Re-copy them before every release.
+**Not in this plugin:** `CLAUDE_RULES.md`, `/kit-setup` and `/dis`, which these two files mention. They come with the [full kit](https://github.com/ibano77/ai-setup-kit); start there with its Quick start.
+
+To install this plugin in Claude Code (command from the vendor's docs, not tried by us with this version): `/plugin install ai-setup-kit-safety --marketplace ibano77/ai-setup-kit`
+
+For the maintainer: `skills/check/` and `CORE_always-on.md` are exact copies of the full kit's files. Copy them again before every release; the full kit's `tests/check_release.py` fails if they differ.

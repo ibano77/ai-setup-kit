@@ -1,10 +1,11 @@
 {
   "name": "ai-setup-kit",
-  "version": "2.3.0-draft.1",
-  "description": "Claude edition of AI-SETUP-KIT: rules, setup questionnaire and 8 skills (/kit-setup, /check, /sitrep, /inbox, /dis, /merge, /relink, /skills) to set up an AI desktop agent on a Mac for non-developers.",
+  "version": "3.0.0",
+  "description": "AI-SETUP-KIT for Claude on a Mac, for people who are not developers: safety rules to paste, a setup guide in English and Italian, and 8 skills (/kit-setup, /check, /sitrep, /inbox, /dis, /merge, /relink, /skills). Run /kit-setup first: it fills in the other skills.",
   "author": {
     "name": "ibano77"
   },
   "license": "MIT",
-  "repository": "https://github.com/ibano77/ai-setup-kit"
+  "repository": "https://github.com/ibano77/ai-setup-kit",
+  "icon": "./.claude-plugin/icon.png"
 }

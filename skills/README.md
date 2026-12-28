@@ -1,37 +1,42 @@
-# AI Setup Kit — skill pack (Claude edition, v1c, 2026-11-26)
+# The kit's skills (kit v3, 28 Dec 2026)
 
-Seven kit skills plus a one-time `/kit-setup` that give a Claude Desktop / Cowork setup a shared vocabulary across chats, projects, scheduled tasks and a cloud agent (words such as hub, channel, lane, cloud agent, GO and picker are in the [glossary](../docs/README.md)):
+A **skill** is a small instruction file that adds a command to Claude. The kit has seven, plus `/kit-setup`, which fills them in for you. You do not need them to start: do the [Quick start](../QUICKSTART.md) first. Other words are in the [glossary](../docs/README.md).
 
-| Verb | One line |
-|---|---|
-| `/sitrep` | where does work stand here (read-only) |
-| `/inbox` | what has arrived for this channel; act on routine items, picker the decisions |
-| `/check` | is the machine link, folders, tasks and health OK (read-only) |
-| `/skills` (alias `/verbs`) | the one-screen index of the verbs above |
-| `/dis` | hand the last N exchanges to another channel |
-| `/merge` | retire this chat into another channel |
-| `/relink` | move a chat and its tasks to another Mac |
-| `/kit-setup` | asks ~12 questions once, creates the channel folders, fills the seven skills |
+| Type | What it answers or does | Changes |
+|---|---|---|
+| `/check` | is the Mac link, folders and scheduled tasks OK? | nothing (`full` writes a log and an audit file) |
+| `/sitrep` | where do things stand here? | nothing (one log line on scheduled runs) |
+| `/skills` (or `/verbs`) | which command do I want? | nothing |
+| `/inbox` | what has arrived for this channel? | after your yes: marks the listed messages and moves them to DONE |
+| `/dis` | hand the last exchanges to another channel | after your yes: one file in its mailbox |
+| `/merge` | retire this chat into another channel | one file in its mailbox |
+| `/relink` (or `/linkmove`) | move a chat and its tasks to another Mac | saves task texts, asks for folders; you delete the old tasks and set new ones to Manual |
+| `/kit-setup` | set everything up, once | makes the kit folders, fills the seven skills |
 
-## Install (5 minutes)
-1. Upload **only `/kit-setup`** first: compress the folder `skills/kit-setup` into a ZIP and upload it in Claude at Customize › Skills › + › Create skill › Upload a skill (help page read 15 Dec 2026). Code execution must be on (Settings › Capabilities). Do not upload the other seven raw skills: `/kit-setup` gives you them filled in, as ready ZIPs.
-2. In the chat you want as your hub, type `/kit-setup`. It creates `POSTOFFICE/` (local) and `BRIDGE/` (cloud drive, if one is connected) and writes the seven skills with your values filled in to `POSTOFFICE/_KIT/filled/<name>.zip`, ready to upload the same way.
-3. Type `/skills` (alias `/verbs`) anywhere to see the index; `/check` to confirm the link.
-4. If you uploaded a raw kit skill earlier, or installed the draft Claude Code plugin from `.claude-plugin/`, remove it, so only the filled copies remain. The plugin loads unfilled skills as `/ai-setup-kit:<name>` and is not the install this guide documents.
+**The first three are enough** for one person with one channel. The other four pass work between chats or Macs.
 
-## The idea in one paragraph
-Memory holds *preferences* (how you like things). Skills hold *procedures* (what a verb does). Files hold *work items with state* — a message that is NEW, READ or DONE. Claude chats cannot read each other, and a cloud agent cannot see your Mac, so the kit gives them a mailbox: `POSTOFFICE/<CHANNEL>/IN` locally and `BRIDGE/TO-<code>` in the cloud, with one header line per file. Every scheduled task then has the same shape: `check → inbox → own job → status line`.
+## Install
+*Menu paths: vendor help pages read 24 Dec 2026, not seen on a screen. If your screen differs, send the agent a picture of that menu only, with no names or messages in it.*
+1. **Turn on code execution**: Settings › Capabilities (it may be called "Create and edit files").
+2. **Upload only `ready-to-upload/kit-setup.zip`**: Plugins (or Explore, or Customize › Skills) › Add › Upload skill. If only Upload plugin shows, use that. Then switch the skill on. No ZIP in your copy? Compress the folder `skills/kit-setup` itself. **Do not upload the other seven from this folder**: they are not filled in yet.
+3. Open a chat linked to your projects folder, choose Manual, and type `/kit-setup`. Pick (1a), the defaults. It leaves the filled skills as ZIP files in `POSTOFFICE/_KIT/filled/`.
+4. Upload `check.zip`, `sitrep.zip` and `skills.zip` the same way; the others when you need them.
+5. In a new chat type `/skills`, then `/check`.
 
-## What the kit never does
-Never deletes files (Trash only, and only on an explicit GO; `relink` asks the user to delete, in the app, any scheduled task bound to an old Mac, after saving its text), never posts in your other chats, never stores passwords, account numbers or private mappings; private channels stay local-only. Anything the user answers in `/kit-setup` lives in `POSTOFFICE/_KIT/` and the filled skills, not in this repo.
+Remove any unfilled kit skill you uploaded before, and the draft plugin from `.claude-plugin/` if you installed it, so that only the filled copies remain.
 
-## Aliases and the verb test
-Two verbs have a working alias today, for surfaces that reserve the word: skills/verbs · relink/linkmove. The others have none yet; `status` is not a kit alias but the desktop app's own `/status`. A message that is exactly one bare verb also triggers it (except `inbox` in the cloud agent, where it means e-mail). After any app update run `tests/verbs.md` on each surface.
+## How they fit together
+Memory holds preferences. Skills hold procedures. Files hold work with a state: a message is NEW, READ or DONE. A chat can search your past chats on paid plans, but it does not see their open work items. A cloud agent reaches your Mac only through folders you connected, while the desktop app is open. So the kit gives them a mailbox: `POSTOFFICE/<CHANNEL>/IN` on the Mac and, if you want one, `BRIDGE/TO-<code>` in your cloud drive. The skills read the list of channels from `POSTOFFICE/_KIT/channels.md`, which `/kit-setup` writes.
 
-## Known limits (honest list)
-- `device_bash` runs in a Linux VM beside the Mac, so `/check full` needs the small launchd watcher (`health.sh`) to report real disk, battery and backup state. Without it, `/check` says UNKNOWN rather than guessing.
-- Verb names must not collide with the host app's built-in slash commands (`/status` does on the desktop app, `/skills` does in the cloud agent, so the kit uses `/sitrep`, and `/skills` also answers to `/verbs`); and in the cloud agent the slash is required — a bare `inbox` is read as "my email inbox".
-- Skills do not run code when saved; `/kit-setup` is a verb you type once.
-- Whether a cloud agent (Claude app routines) triggers `/inbox` by name is unverified; the kit's routine prompts carry the read step explicitly.
+## What they never do
+- Delete files for good. `/relink` asks you to delete a scheduled task in the app, after saving its text.
+- Post in your other chats, or send anything for you.
+- Store passwords, account numbers or a list that links codes to names. `/dis` and `/merge` mask secrets and names before they write.
+- Copy a private channel to the cloud drive. **What Claude opens is still processed on Anthropic's servers**, and iCloud may copy the folder if it syncs your Documents.
 
-Licence: MIT. Issues and pull requests welcome.
+These are instructions Claude reads, not a lock: see [which rules the app enforces](../setup-kit/rules/edition_claude.md).
+
+## Known limits
+- Claude's shell does not run on the Mac itself (Anthropic's help page, read 24 Dec 2026), so `/check full` needs the small [watcher](../watcher/) for disk, power and backups. Without it `/check` says UNKNOWN.
+- Some words belong to the app: `/status` and `/skills` are built-in commands of Claude Code, so the kit uses `/sitrep` and adds `/verbs`. In the author's cloud agent (14 Nov 2026) a bare `inbox` meant e-mail: type the slash there. After an app update, run [the test](../tests/verbs.md).
+- `/inbox` run by a scheduled task only lists: nobody is there to say yes. Whether a scheduled task finds a skill by its name is untested here.
