@@ -117,6 +117,10 @@ def placeholder(d):
 def placeholder_log(): (P / 'CH/.000_ACTIVITY_LOG.txt.icloud').touch()
 def evicted_log():
     (P / 'CH/000_ACTIVITY_LOG.txt').touch(); tool('stat', 'shift 2; for f in "$@"; do case "$f" in */CH/000_ACTIVITY_LOG.txt) echo 1073741824;; *) echo 0;; esac; done')
+def project_log(where='Garden', old=False):
+    d = ROOT / where; d.mkdir(parents=True)
+    if old: (d / '.000_ACTIVITY_LOG.txt.icloud').touch(); return
+    (d / '000_ACTIVITY_LOG.txt').touch(); tool('stat', f'shift 2; for f in "$@"; do case "$f" in *"{where}/000_ACTIVITY_LOG.txt") echo 1073741824;; *) echo 0;; esac; done')
 def archive(): (P / 'CH/DONE').mkdir(); (P / 'CH/DONE/EVICTED old.md').touch(); (ROOT / 'EVICTED paper.pdf').touch(); (P / 'CH/DONE/.b.txt.icloud').touch()
 def locked(path): return lambda: dict(pre=lambda: path.chmod(0))
 def hidden(): placeholder('CH/IN')(); return dict(pre=lambda: (P / 'CH').chmod(0))
@@ -184,6 +188,7 @@ BROKEN = [
  ('placeholder file (macOS 13 and older)', 'icloud', 'WARN', placeholder('CH/IN')), ('placeholder in a deep folder', 'icloud', 'WARN', placeholder('CH/IN/a/b/c/d')),
  ('file only in iCloud (macOS 14 and later)', 'icloud', 'WARN', lambda: (P / 'CH/IN/EVICTED.txt').touch()),
  ('activity log only in iCloud', 'icloud', 'WARN', placeholder_log), ('activity log of a channel only in iCloud', 'icloud', 'WARN', lambda: evicted_log()),
+ ('activity log of a project only in iCloud', 'icloud', 'WARN', project_log), ('the same, placeholder (macOS 13)', 'icloud', 'WARN', lambda: project_log('My garden/2026', True)),
  ('folder that cannot be read', 'icloud', U, hidden), ('stat missing', 'icloud', U, lambda: rm('stat')),
  ('stat answers in words', 'icloud', U, lambda: tool('stat', 'echo dataless')),
  ('linked folder outside the projects folder', 'icloud', U, link(False, True)), ('linked folder outside, locked', 'icloud', U, shut_link),
@@ -209,6 +214,7 @@ HEALTHY = [      # setup must raise nothing, except what is named
  ('log newest first, notes, accents, no final newline', {}, lambda: LOG.write_bytes(f'- {D(0)} 10:00 · perché "x" \\ y\n  note\n{D(200)} 09:00 a\nFine'.encode()) and None),
  ('400 files, odd names, deep folders', {}, many), ('a file vanishes during the search', {}, vanishing), ('link to a folder inside the projects folder', {}, link(True)),
  ('other files only in iCloud: counted, no alarm', {}, archive),
+ ('old activity logs in 00 ARCHIVE only in iCloud: no alarm', {}, lambda: project_log('Garden/00 ARCHIVE')), ('and as a placeholder: no alarm', {}, lambda: project_log('Garden/00 ARCHIVE', True)), ('the same in _to_delete: no alarm', {}, lambda: project_log('Garden/_to_delete')),
  ('just started', {}, lambda: sysctl(60)), ('second run over an earlier report', {}, old_report),
  ('one Mac, name in the app differs', {}, lambda: tool('scutil', 'echo Renamed')),
  ('Mac with 8 GB, normal use (known: always warns)', {'memory': 'WARN'}, lambda: (sysctl(36000, 8589934592), vm(5000, 110000))[-1]),
@@ -257,6 +263,9 @@ def main():
     for in_tmp in (True, False):
         r, v, t = case(planted(in_tmp)); say(r.returncode == 1 and (W / 'far/health.json.tmp').read_text() == 'MINE' and not (W / 'far/health.json').exists(),
             f'a planted link ({"the temporary file" if in_tmp else "the _HEALTH folder"}): exit 1, the file outside is untouched')
+    for slash in ('', '/'):
+        fresh(); evicted_log(); subprocess.run(['chown', '-hR', '65534:65534', str(W)]); j = json.loads(run(env={'KIT_POSTOFFICE': str(P) + slash}, args=['--print']).stdout)
+        say(j['icloud_pending_to_open'] == 1, f'one log of POSTOFFICE only in iCloud is counted once (path given {"with" if slash else "without"} a slash at the end)')
     say(not left, 'no helper process is left running after a normal run')
     print(f'\n{n - bad} of {n} passed')
     return bad

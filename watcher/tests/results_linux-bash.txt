@@ -1,4 +1,4 @@
-health.sh tests · shell: /bin/bash · 2026-12-27
+health.sh tests · shell: /bin/bash · 2026-12-29
 
 == Broken: the check must show it
 PASS  main folder missing: report = UNKNOWN · exit 1
@@ -38,6 +38,8 @@ PASS  placeholder in a deep folder: icloud = WARN
 PASS  file only in iCloud (macOS 14 and later): icloud = WARN
 PASS  activity log only in iCloud: icloud = WARN
 PASS  activity log of a channel only in iCloud: icloud = WARN
+PASS  activity log of a project only in iCloud: icloud = WARN
+PASS  the same, placeholder (macOS 13): icloud = WARN
 PASS  folder that cannot be read: icloud = UNKNOWN · part of the projects folder could not be read; a count shown here is a minimum
 PASS  stat missing: icloud = UNKNOWN · part of the projects folder could not be read; a count shown here is a minimum
 PASS  stat answers in words: icloud = UNKNOWN · the messages and logs could not be looked at
@@ -60,7 +62,7 @@ PASS  tmutil hangs: time_machine = UNKNOWN · tmutil gave no list of backup disk
 PASS  df hangs: disk = UNKNOWN · df gave no usable size and free space · 2 s with limits cut to 1 s
 PASS  tailscale hangs: vpn = WARN · tailscale is installed but gave no state · 1 s with limits cut to 1 s
 PASS  pmset hangs: power = UNKNOWN · pmset did not name a power source; pmset gave no answer · also battery=UNKNOWN · 1 s with limits cut to 1 s
-PASS  stat hangs (search takes too long): icloud = UNKNOWN · part of the projects folder could not be read; a count shown here is a minimum · 4 s with limits cut to 1 s
+PASS  stat hangs (search takes too long): icloud = UNKNOWN · the search did not finish in 60 s; a count shown here is a minimum · 4 s with limits cut to 1 s
 
 == Healthy: no false alarm
 PASS  laptop on charger: no alarm
@@ -78,6 +80,9 @@ PASS  400 files, odd names, deep folders: no alarm
 PASS  a file vanishes during the search: no alarm
 PASS  link to a folder inside the projects folder: no alarm
 PASS  other files only in iCloud: counted, no alarm: no alarm
+PASS  old activity logs in 00 ARCHIVE only in iCloud: no alarm: no alarm
+PASS  and as a placeholder: no alarm: no alarm
+PASS  the same in _to_delete: no alarm: no alarm
 PASS  just started: no alarm
 PASS  second run over an earlier report: no alarm
 PASS  one Mac, name in the app differs: no alarm
@@ -90,6 +95,8 @@ PASS  no user name, computer name or path in the report
 PASS  the Mac number matches the name shown by the app (straight or curly apostrophe)
 PASS  a planted link (the temporary file): exit 1, the file outside is untouched
 PASS  a planted link (the _HEALTH folder): exit 1, the file outside is untouched
+PASS  one log of POSTOFFICE only in iCloud is counted once (path given without a slash at the end)
+PASS  one log of POSTOFFICE only in iCloud is counted once (path given with a slash at the end)
 PASS  no helper process is left running after a normal run
 
-86 of 86 passed
+93 of 93 passed

@@ -1,5 +1,5 @@
 #!/bin/zsh -f
-# AI Setup Kit health watcher, script v1k · kit v3 (28 Dec 2026)
+# AI Setup Kit health watcher, script v1l · kit v3 (28 Dec 2026)
 # Rule: a check that could not look never reads as fine. Each of the 12 checks ends as done, or is named in
 # "could_not_check" with the reason; a value that was not read is null. Schema kit-health-4, read by skills/check/SKILL.md.
 # Reads only, and writes one file: <POSTOFFICE>/_HEALTH/health.json. If it cannot write it: exit 1, the old report stays and goes stale.
@@ -8,6 +8,7 @@
 set -u
 export LC_ALL=C
 POSTOFFICE="${KIT_POSTOFFICE:-$HOME/Documents/00 - CLAUDE PROJECTS/POSTOFFICE}"
+case "${POSTOFFICE}" in ?*/) POSTOFFICE=${POSTOFFICE%/};; esac      # a slash at the end would hide its name from check 7
 PRINT=no; [ "${1:-}" = "--print" ] && PRINT=yes
 fail(){ echo "health.sh: $1; report not written" >&2; exit 1; }
 [ -d "${POSTOFFICE}" ] || fail "POSTOFFICE missing: ${POSTOFFICE}"
@@ -83,14 +84,17 @@ fi
 ic=$(printf '%s\n--\n%s\n' "${fl}" "${ph}" | awk '$0=="--"{b=1;next} !b{ if ($0 ~ /^[0-9]+$/) {n++; if (int($0/1073741824)%2==1) c++} else if ($0!="") bad=1 } b && $0!=""{c++} END{ if (n>0 && !bad) printf "%d %d", c, n }')
 if [ -n "${ic}" ]; then icloud_seen=${ic#* }; [ "${ic% *}" -gt 0 ] && icloud_pending=${ic% *}; fi
 
-#   Of those, the ones the kit itself must open: messages in the IN folders and the activity logs of POSTOFFICE. Only these are a warning in /check.
+#   Of those, the ones an agent must open: messages in the IN folders of POSTOFFICE, and every activity log, in POSTOFFICE and in the project folders
+#   (not in 00 ARCHIVE or _to_delete of a project). Only these are a warning in /check.
 icloud_open=null
 for try in 1 2; do
   po=$(lim 30 sh -c 'cd -- "$1" && exec find . \( -path "*/IN/*" -o -name 000_ACTIVITY_LOG.txt \) -exec stat -f "%f" {} +' sh "${POSTOFFICE}" 2>/dev/null); po1=$?
   pp=$(lim 30 sh -c 'cd -- "$1" && exec find . \( -path "*/IN/*" -o -name .000_ACTIVITY_LOG.txt.icloud \) -name ".*.icloud"' sh "${POSTOFFICE}" 2>/dev/null); po2=$?
-  [ "${po1} ${po2}" = "0 0" ] && break
+  lo=$(lim 60 sh -c 'cd -- "$1" && exec find . \( -path "./$2" -o -name "00 ARCHIVE" -o -name _to_delete \) -prune -o -name 000_ACTIVITY_LOG.txt -exec stat -f "%f" {} +' sh "${ROOT}" "${POSTOFFICE##*/}" 2>/dev/null); po3=$?
+  lp_=$(lim 60 sh -c 'cd -- "$1" && exec find . \( -path "./$2" -o -name "00 ARCHIVE" -o -name _to_delete \) -prune -o -name .000_ACTIVITY_LOG.txt.icloud -print' sh "${ROOT}" "${POSTOFFICE##*/}" 2>/dev/null); po4=$?
+  case "${po1} ${po2} ${po3} ${po4}" in "0 0 0 0"|*137*) break;; esac
 done
-[ "${po1} ${po2}" = "0 0" ] && icloud_open=$(printf '%s\n--\n%s\n' "${po}" "${pp}" | awk '$0=="--"{b=1;next} !b{ if ($0 ~ /^[0-9]+$/) {if (int($0/1073741824)%2==1) c++} else if ($0!="") bad=1 } b && $0!=""{c++} END{ if (!bad) printf "%d", c }')
+[ "${po1} ${po2} ${po3} ${po4}" = "0 0 0 0" ] && icloud_open=$(printf '%s\n%s\n--\n%s\n%s\n' "${po}" "${lo}" "${pp}" "${lp_}" | awk '$0=="--"{b=1;next} !b{ if ($0 ~ /^[0-9]+$/) {if (int($0/1073741824)%2==1) c++} else if ($0!="") bad=1 } b && $0!=""{c++} END{ if (!bad) printf "%d", c }')
 is_int "${icloud_open}" || { icloud_open=null; [ -n "${ic_why}" ] || ic_why="the messages and logs could not be looked at"; }
 if [ -n "${ic}" ] && [ -z "${ic_why}" ]; then icloud_pending=${ic% *}; ok; else miss icloud "${ic_why:-the file flags could not be read}"; fi
 
@@ -167,7 +171,7 @@ report(){ printf '%s\n' '{' \
 "  \"activity_log\": {\"state\": $(q "${log_state}"), \"last_entry\": $(q "${log_last}"), \"age_days\": ${log_age}}," \
 "  \"checks_expected\": ${OF}, \"checks_done\": ${checked}," \
 "  \"could_not_check\": [${missed}]," \
-'  "schema": "kit-health-4", "watcher_version": "v1k"' '}'; }
+'  "schema": "kit-health-4", "watcher_version": "v1l"' '}'; }
 if [ "${PRINT}" = yes ]; then report; exit 0; fi
 [ -d "${OUT}/health.json" ] && fail "health.json is a folder"
 T="${OUT}/health.json.tmp"
