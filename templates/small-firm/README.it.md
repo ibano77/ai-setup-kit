@@ -1,4 +1,4 @@
-# Quattro modelli per una piccola impresa · kit v3 (28 dic 2026)
+# Cinque modelli per una piccola impresa · kit v3.1 (31 dic 2026)
 [English](README.md)
 
 Una pagina ciascuno: un modulo da compilare, un testo da incollare, che cosa l'agente non deve fare e che cosa chiedere prima a un professionista.
@@ -9,6 +9,7 @@ Una pagina ciascuno: un modulo da compilare, un testo da incollare, che cosa l'a
 | [Dalla telefonata al preventivo](call-to-quote.it.md) | trasformare una telefonata in una bozza di preventivo, se chi chiama è d'accordo |
 | [Controllo del sito](website-check.it.md) | elencare che cosa è sbagliato o vecchio sul tuo sito |
 | [Punteggio dei contatti](lead-scoring.it.md) | scegliere quali richieste richiamare per prime; nel dubbio, scarta |
+| [Cartelle e approvazioni](folders-and-approvals.it.md) | stabilire che cosa può leggere l'agente per ogni lavoro, chi dice sì e come trovare quello che gli è sfuggito |
 
 ## Prima di cominciare
 1. **Controlla che il tuo piano permetta l'uso per lavoro.** Nell'UE un piano personale (Free, Pro, Max, Ultra) potrebbe non permetterlo: [che cosa abbiamo trovato](../../setup-kit/costs/costs.it.md). Poi fai l'[Avvio rapido](../../QUICKSTART.it.md), con i permessi su Manuale (in inglese Manual).
@@ -21,4 +22,4 @@ Il controllo del sito è il più facile per iniziare: non servono dati di client
 **Va bene già stasera come esercizio (come lavoro vero, solo dopo il punto 1):** il lavoro senza la persona. Esempio: "Bozza di preventivo: sostituire 3 termosifoni, primo piano, stanza di 20 m², miei prezzi: 180 l'uno, 6 ore a 40". Lascia fuori nome, indirizzo, telefono e tutto quello che riguarda la salute.
 
 ## Le note legali
-Sono domande da fare, non un parere legale. Vengono da pagine ufficiali lette il 24 dicembre 2026 e riguardano l'Unione europea e l'Italia. Nessun avvocato le ha controllate. Le leggi cambiano: rileggi la pagina collegata prima di farci affidamento.
+Sono domande da fare, non un parere legale. Vengono da pagine ufficiali lette il 24 dicembre 2026 (le domande di Cartelle e approvazioni non ne citano) e riguardano l'Unione europea e l'Italia. Nessun avvocato le ha controllate. Le leggi cambiano: rileggi la pagina collegata prima di farci affidamento.

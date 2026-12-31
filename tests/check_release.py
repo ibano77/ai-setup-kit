@@ -46,7 +46,7 @@ setup-kit/rules/edition_claude.md
 setup-kit/rules/principle_research-languages_v1a.md
 templates/small-firm/README.md templates/small-firm/client-card.md
 templates/small-firm/call-to-quote.md templates/small-firm/website-check.md
-templates/small-firm/lead-scoring.md
+templates/small-firm/lead-scoring.md templates/small-firm/folders-and-approvals.md
 """.split()
 
 # Pages that are in English only, on purpose. A page on neither list is a FAIL.

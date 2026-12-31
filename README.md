@@ -38,7 +38,7 @@ It adds typed commands, such as `/check`, and an activity log. Do the Quick star
 |---|---|
 | [`docs/`](docs/README.md) | what the kit does to your Mac, word list, page for helpers, switching off |
 | [`guides/`](guides/README.md) | short chapters for later |
-| [`templates/small-firm/`](templates/small-firm/README.md) | client card, call to quote, website check, lead scoring |
+| [`templates/small-firm/`](templates/small-firm/README.md) | client card, call to quote, website check, lead scoring, folders and approvals |
 | [`setup-kit/`](setup-kit/runbook/runbook.md) | full setup, [questions](setup-kit/questionnaire/questionnaire.md), rules, costs, one optional module |
 | [`skills/`](skills/README.md) | the commands |
 | `ready-to-upload/` | the first file to upload in the full setup |
