@@ -27,7 +27,7 @@ Menu paths: vendor help pages read 24 Dec 2026, not seen on a screen. Yours diff
 2. **Computer use.** Open Settings › Capabilities (or Settings › System). **Switch it off.** It lets Claude see your screen and click anywhere. It may be on now. Not in the list? Go on.
 3. **Permission.** Close Settings and go back to the chat. Look under the message box. If you see Auto, click it and **choose Manual** (older layout: Manually approve). In Auto, Claude does not ask before each step. **Never choose "Skip all approvals".**
 
-You should see: the word Manual under the message box. **Choose it again in every new chat.** Not there? Do steps 3 and 4 only, and add no folder.
+You should see: the word Manual under the message box. **Choose it again in every new chat.** Not there? You have not broken anything: do steps 3 and 4 only, and add no folder.
 
 ## 3 · Paste the rules
 1. **Open [the copy page](setup-kit/rules/COPY_core.md) in a new tab**: hold Cmd (on Windows Ctrl) and click this link, then click the new tab at the top of the window. To read the rules first: [the same text as a page](setup-kit/rules/CORE_always-on.md).

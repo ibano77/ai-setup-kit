@@ -31,5 +31,5 @@ Altre pagine qui: [per chi ti aiuta](for-your-helper.it.md) · [spegnere tutto](
 - **Codice di ruolo**: iniziali usate nei file al posto del nome di una persona.
 - **Canale** (channel): una chat su un solo argomento, con la sua cartella per i messaggi. L'**hub** è il canale che fa la revisione settimanale.
 - **POSTOFFICE / BRIDGE**: le due cartelle dei messaggi. POSTOFFICE è su questo Mac; BRIDGE è nel tuo spazio cloud, per le persone e gli agenti che non usano questo Mac.
-- **Agente cloud** (cloud agent): un assistente Claude che lavora nel cloud. Arriva solo alle cartelle che hai collegato, e solo se l'app desktop è aperta.
+- **Agente cloud** (cloud agent): un assistente Claude che lavora nel cloud. Arriva al tuo Mac solo attraverso le cartelle che hai collegato, e solo se il Mac è acceso e non in stop e l'app desktop è aperta. Ai tuoi connettori e ai file nel tuo account Claude può arrivare anche senza.
 - **GO**: il tuo sì chiaro a una voce di un elenco.

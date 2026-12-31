@@ -1,6 +1,6 @@
 {
   "name": "ai-setup-kit",
-  "version": "3.1.0",
+  "version": "3.1.1",
   "description": "AI-SETUP-KIT for Claude on a Mac, for people who are not developers: safety rules to paste, a setup guide in English and Italian, and 8 skills (/kit-setup, /check, /sitrep, /inbox, /dis, /merge, /relink, /skills). Run /kit-setup first: it fills in the other skills.",
   "author": {
     "name": "ibano77"

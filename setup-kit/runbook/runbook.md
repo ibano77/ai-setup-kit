@@ -93,7 +93,7 @@ Computer use off, if a step turned it on. Remove every folder except `00 - CLAUD
 ### 13. Undo administrator rights from an earlier kit
 **Only if you became administrator because an earlier version of this kit said so.** This version does not ask for it. If yours is the only administrator account on this Mac, skip this step. Otherwise do this today:
 - **13a** Log in to the other administrator account (or ask the person who runs it). A Mac needs at least one.
-- **13b** System Settings › Users & Groups › info button beside **your everyday name**: turn off **Allow this user to administer this computer**.
+- **13b** System Settings › Users & Groups › info button beside **your everyday name**: turn off **Allow user to administer this computer**.
 - **13c** Restart. · You should see Standard under your everyday name.
 
 ### 14. Remove permissions given from another account
