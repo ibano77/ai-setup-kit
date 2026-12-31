@@ -27,7 +27,7 @@ Percorsi dei menu: pagine di aiuto del fornitore lette il 24 dic 2026, non visti
 2. **Computer use** (uso del computer). Apri Impostazioni › Funzionalità (Settings › Capabilities, oppure Settings › System). **Spegnilo.** Permette a Claude di vedere il tuo schermo e di cliccare ovunque. Adesso potrebbe essere attivo. Non c'è nell'elenco? Vai avanti.
 3. **Permessi.** Chiudi le Impostazioni e torna alla chat. Guarda sotto la casella del messaggio. Se vedi Auto, cliccalo e **scegli Manuale** (in inglese Manual; prima "Approva manualmente"). In Auto, Claude non chiede prima di ogni passo. **Non scegliere mai "Salta tutte le approvazioni"** ("Skip all approvals").
 
-Dovresti vedere: la parola Manuale, o Manual, sotto la casella del messaggio. **Sceglila di nuovo in ogni chat nuova.** Non c'è nessuna delle due? Fai solo i passi 3 e 4, e non aggiungere cartelle.
+Dovresti vedere: la parola Manuale, o Manual, sotto la casella del messaggio. **Sceglila di nuovo in ogni chat nuova.** Non c'è nessuna delle due? Non hai sbagliato niente: fai solo i passi 3 e 4, e non aggiungere cartelle.
 
 ## 3 · Incolla le regole
 1. **Apri [la pagina da copiare](setup-kit/rules/COPY_core.it.md) in una scheda nuova**: tieni premuto Cmd (su Windows Ctrl) e clicca questo link, poi clicca la scheda nuova in alto nella finestra. Per leggere prima le regole: [lo stesso testo come pagina](setup-kit/rules/CORE_always-on.it.md).

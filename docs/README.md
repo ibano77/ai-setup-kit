@@ -31,5 +31,5 @@ Other pages here: [for the person who helps](for-your-helper.md) · [switching i
 - **Role code**: initials used in files instead of a person's name.
 - **Channel**: one chat about one subject, with its own mailbox folder. The **hub** is the channel that does the weekly review.
 - **POSTOFFICE / BRIDGE**: the two mailbox folders. POSTOFFICE is on this Mac; BRIDGE is in your cloud drive, for people and agents who don't use this Mac.
-- **Cloud agent**: a Claude assistant that runs in the cloud. It reaches only the folders you connected, and only while the desktop app is open.
+- **Cloud agent**: a Claude assistant that runs in the cloud. It reaches your Mac only through folders you connected, and only while the Mac is awake and the desktop app is open. Your connectors and the files in your Claude account it can reach without them.
 - **GO**: your clear yes to one listed item.

@@ -12,10 +12,11 @@ Una pagina ciascuno: un modulo da compilare, un testo da incollare, che cosa l'a
 | [Cartelle e approvazioni](folders-and-approvals.it.md) | stabilire che cosa può leggere l'agente per ogni lavoro, chi dice sì e come trovare quello che gli è sfuggito |
 
 ## Prima di cominciare
-1. **Controlla che il tuo piano permetta l'uso per lavoro.** Nell'UE un piano personale (Free, Pro, Max, Ultra) potrebbe non permetterlo: [che cosa abbiamo trovato](../../setup-kit/costs/costs.it.md). Poi fai l'[Avvio rapido](../../QUICKSTART.it.md), con i permessi su Manuale (in inglese Manual).
-2. **Prova ogni modello con un cliente inventato.** Non usarne uno vero finché non hai fatto il punto 4.
-3. **Ricorda dove va il testo.** Tutto quello che incolli e ogni file che l'agente apre viene elaborato sui server dell'azienda di AI. Un codice al posto del nome riduce il rischio, non lo elimina. **Prima di un cliente vero spegni l'addestramento** (Avvio rapido, passo 2). Quando cancelli una scheda, cancella anche la chat in cui hai incollato gli appunti.
-4. **Porta l'elenco "Prima di usarlo" a un professionista** (avvocato o consulente privacy; per tasse e conti anche un commercialista). **Il tuo sì non vale, anche se fai uno di questi mestieri.** Chiedi che cosa vale nel tuo caso e conserva la risposta.
+1. **Controlla che il tuo piano permetta l'uso per lavoro.** Per ora basta fare pratica su Claude Free con esempi inventati. Per il lavoro vero, nell'UE un piano personale (Free, Pro, Max, Ultra) potrebbe non essere permesso; nella nostra tabella solo Claude Team ha condizioni commerciali, da due persone in su: [che cosa abbiamo trovato](../../setup-kit/costs/costs.it.md). Poi fai l'[Avvio rapido](../../QUICKSTART.it.md), con i permessi su Manuale (in inglese Manual).
+2. **Windows, o un disco condiviso in ufficio?** I primi quattro modelli non hanno bisogno di cartelle: incolli il testo nella chat. Solo Cartelle e approvazioni riguarda le cartelle, e lì niente è provato su Windows o su un disco condiviso.
+3. **Prova ogni modello con un cliente inventato.** Non usarne uno vero finché non hai fatto il punto 5.
+4. **Ricorda dove va il testo.** Tutto quello che incolli e ogni file che l'agente apre viene elaborato sui server dell'azienda di AI. Un codice al posto del nome riduce il rischio, non lo elimina. **Prima di un cliente vero spegni l'addestramento** (Avvio rapido, passo 2). Quando cancelli una scheda, cancella anche la chat in cui hai incollato gli appunti.
+5. **Porta l'elenco "Prima di usarlo" a un professionista** (avvocato o consulente privacy; per tasse e conti anche un commercialista). **Il tuo sì non vale, anche se fai uno di questi mestieri.** Chiedi che cosa vale nel tuo caso e conserva la risposta.
 
 Il controllo del sito è il più facile per iniziare: non servono dati di clienti.
 

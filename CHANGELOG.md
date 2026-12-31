@@ -1,5 +1,10 @@
 # Changelog
 
+## Kit v3.1.1 — 31 Dec 2026
+- Small corrections after a check of older pages against the makers' own pages: what a cloud agent can reach, and the name of Apple's administrator switch.
+- For a small firm: plainer words about which plan to use, and about Windows and shared drives. Quick start: what to do when you see neither Auto nor Manual.
+- One missing link to the English page, one Apple link to a better address. No rule, command or watcher changed.
+
 ## Kit v3.1.0 — 31 Dec 2026
 - **New template for a small firm: [Folders and approvals](templates/small-firm/folders-and-approvals.md)** (EN + IT): a table of which job may read which folder, a table of who says yes, how to keep a folder closed by access rights and test it, and two separate readings to find what is missing. It comes from one invented firm played through by AI agents, where a run went through a folder it had been told to leave out. No real firm has tried it, and we tested the closed folder nowhere: you test it, and the page says how.
 - No rule, command or watcher changed.

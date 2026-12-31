@@ -1,4 +1,5 @@
 # RDP: conservare ciò che le chat hanno imparato · kit v3 (28 dic 2026)
+*[English](README.md)*
 RDP sta per **Raw · Distilled · Pearls**: grezzo, distillato, perle. È facoltativo e **resta spento finché non lo attivi**. Serve se vuoi che decisioni e scoperte sopravvivano a una chat lunga o chiusa, così una chat nuova non riparte da zero.
 
 **Prima controlla se iCloud sincronizza la tua cartella dei progetti.** Di norma sta in Documenti, che iCloud può copiare sui server di Apple. Quello che deve restare su questo Mac va in una cartella che nessun servizio cloud sincronizza.
