@@ -1,5 +1,9 @@
 # Changelog
 
+## Kit v3.1.0 — 31 Dec 2026
+- **New template for a small firm: [Folders and approvals](templates/small-firm/folders-and-approvals.md)** (EN + IT): a table of which job may read which folder, a table of who says yes, how to keep a folder closed by access rights and test it, and two separate readings to find what is missing. It comes from one invented firm played through by AI agents, where a run went through a folder it had been told to leave out. No real firm has tried it, and we tested the closed folder nowhere: you test it, and the page says how.
+- No rule, command or watcher changed.
+
 ## Kit v3.0.1 — 29 Dec 2026
 - **Watcher v1l:** `/check` now also warns when the activity log of a project folder is only in iCloud. On the author's Mac two log entries failed that way on 27 Dec 2026. Logs in `00 ARCHIVE` do not count. If you installed the watcher, install it again to get this (runbook step 9). When a search takes too long, the report now says "the search did not finish in 60 s". Tested on Linux with stand-ins, and run once on a real projects folder on a Mac.
 

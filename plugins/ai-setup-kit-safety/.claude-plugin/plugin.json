@@ -1,6 +1,6 @@
 {
   "name": "ai-setup-kit-safety",
-  "version": "3.0.1",
+  "version": "3.1.0",
   "description": "The guard rails of AI-SETUP-KIT only: the core rules, which you paste once into your Claude instructions, and the /check health check for a Mac. The plugin does not load the rules for you. Without the full kit's /kit-setup, part of /check cannot run.",
   "author": {
     "name": "ibano77"

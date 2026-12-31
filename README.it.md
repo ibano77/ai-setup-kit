@@ -38,7 +38,7 @@ Aggiunge dei comandi da scrivere, come `/check`, e un registro delle attività. 
 |---|---|
 | [`docs/`](docs/README.it.md) | che cosa fa il kit al tuo Mac, parole usate, pagina per chi ti aiuta, come spegnere |
 | [`guides/`](guides/README.it.md) | capitoli brevi, per dopo |
-| [`templates/small-firm/`](templates/small-firm/README.it.md) | scheda cliente, dalla telefonata al preventivo, controllo del sito, punteggio dei contatti |
+| [`templates/small-firm/`](templates/small-firm/README.it.md) | scheda cliente, dalla telefonata al preventivo, controllo del sito, punteggio dei contatti, cartelle e approvazioni |
 | [`setup-kit/`](setup-kit/runbook/runbook.it.md) | configurazione completa, [domande](setup-kit/questionnaire/questionnaire.it.md), regole, costi, un modulo facoltativo |
 | [`skills/`](skills/README.md) | i comandi (in inglese) |
 | `ready-to-upload/` | il primo file da caricare nella configurazione completa |
